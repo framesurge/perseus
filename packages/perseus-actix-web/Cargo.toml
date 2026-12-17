@@ -15,14 +15,14 @@ categories = ["wasm", "web-programming::http-server", "development-tools", "asyn
 
 [dependencies]
 perseus = { path = "../perseus", version = "0.4.3" }
-actix-web = "4.3"
+actix-web = { version = "4.3", default-features = false }
 actix-files = "0.6"
 futures = "0.3"
 
 [features]
 # Enables the default server configuration, which provides a convenience function if you're not adding any extra routes
 dflt-server = []
-dflt-server-with-compression = []
+dflt-server-with-compression = ["actix-web/compress-brotli", "actix-web/compress-gzip", "actix-web/compress-zstd"]
 
 [package.metadata.docs.rs]
 rustc-args = ["--cfg=engine"]
